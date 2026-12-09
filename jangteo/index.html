@@ -1891,6 +1891,8 @@ $("snd").onclick=()=>{const on=!AU.on;AU.set(on);$("snd").textContent=on?"소리
 
   function markUserAction(e) {
     if (e && e.isTrusted === false) return;
+    var el = e && e.target && (e.target.nodeType === 1 ? e.target : e.target.parentElement);
+    if (el && el.closest && (el.closest('#snd') || el.closest('#maedae-bar'))) return;
     lastUserTouch = Date.now();
     if (isAuto) {
       isAuto = false;
