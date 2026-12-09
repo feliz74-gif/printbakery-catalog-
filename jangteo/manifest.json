@@ -1,0 +1,11 @@
+{
+  "name": "절기 장터 · 매대 전시용",
+  "short_name": "절기 장터",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "background_color": "#F7F4EC",
+  "theme_color": "#1F2421",
+  "icons": [
+    {"src": "assets/icon-180.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}
