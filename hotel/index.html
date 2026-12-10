@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호텔 판화 셀렉션</title>
-<meta name="description" content="한 점 100만원 이하, 30–40호 크기의 구매 가능한 한정판 판화 12점 · 호텔 로비·객실·복도용 셀렉션">
+<meta name="description" content="한 점 130만원 이하, 30–50호 크기의 구매 가능한 한정판 판화 28점 · 호텔 로비·객실·복도용 셀렉션과 현장 맞춤 추천">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -107,6 +107,18 @@ section.artist{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);
 .msgbox textarea{width:100%;min-height:120px;font:inherit;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
 .toast{font-size:13px;color:var(--accent)}
 body.has-bar .wrap{padding-bottom:180px}
+@media (max-width:820px){nav.idx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav.idx a{flex:none}}
+.rec{padding-block:28px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.rec-head h2{font-family:var(--f-display);font-size:26px;margin:4px 0 6px}
+.rec-head p{margin:0;color:var(--muted);max-width:68ch}
+.rec-item{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rec-item h3{margin:0;font-size:16px}
+.rec-item p{margin:0;font-size:14px;color:var(--muted);max-width:75ch}
+.rec-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.rec-picks a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.45;min-width:0}
+.rec-picks a:hover span,.rec-picks a:focus-visible span{color:var(--accent)}
+.rec-picks img{width:64px;height:64px;object-fit:contain;background:var(--bg);border:1px solid var(--line);flex:none}
+.rec-picks b{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);font-weight:500}
 footer{padding-top:28px;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
@@ -114,18 +126,20 @@ footer{padding-top:28px;font-size:12.5px;color:var(--muted);display:flex;flex-di
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">Limited Edition Prints · Hotel Selection · 100만원 이하 · 30–40호 · 2026.12.10 기준 구매 가능</div>
+    <div class="eyebrow">Limited Edition Prints · Hotel Selection · 130만원 이하 · 30–50호 · 2026.12.10 기준 구매 가능</div>
     <h1>호텔 판화 셀렉션</h1>
-    <p class="lede">프린트베이커리 판화 중 지금 구매할 수 있고, 한 점에 100만원 이하이며, 호텔 로비·객실·복도에 걸기 좋은 30–40호 크기의 작품만 모았습니다. 조건에 정확히 맞는 판화가 많지 않아, 작품 크기는 조금 작아도 용지나 액자를 포함하면 30호 정도가 되는 작품까지 함께 담았습니다.</p>
+    <p class="lede">프린트베이커리 판화 중 지금 구매할 수 있고, 한 점에 130만원 이하이며, 호텔 로비·객실·복도에 걸기 좋은 30–50호 크기의 작품만 모았습니다. 작품 그림은 조금 작아도 용지나 액자를 포함하면 30호 정도가 되는 작품도 함께 담았습니다.</p>
     <div class="inquiry"><strong>구매 문의</strong><div class="contact"><span class="who">장정선</span><a class="tel" href="tel:01084608689">010-8460-8689</a></div><span>여러 점 구매, 재고 확인, 배송·설치까지 직접 도와드립니다.</span>
       <ol class="steps"><li>마음에 드는 작품의 <b>관심 작품 담기</b>를 누르세요.</li><li>화면 아래 <b>문의 메시지 복사</b>를 누르세요.</li><li>복사한 메시지를 위 번호로 문자나 카카오톡으로 보내 주세요.</li></ol></div>
   </header>
+  <section class="rec" id="rec" aria-label="현장 맞춤 추천"><div class="rec-head"><div class="eyebrow">For this space</div><h2>현장 맞춤 추천</h2><p>보내 주신 객실 영상(오크 원목 벽, 베이지 벽, 바다 전망, 간접조명)을 보고 자리별로 어울리는 작품을 골랐습니다. 작품을 누르면 아래 상세 정보로 이동합니다.</p></div></section>
   <nav class="idx" id="idx" aria-label="작가 목록"></nav>
   <div class="summary"><table id="sum"><thead><tr><th>작가</th><th>작품 수</th><th>크기</th><th>가격</th></tr></thead><tbody></tbody></table></div>
   <main id="main"></main>
   <footer>
     <div>2026년 12월 10일 프린트베이커리 판화 카테고리 기준, 구매 가능(품절 아님)으로 표시된 작품입니다. 한정판 에디션이라 재고와 가격이 바뀔 수 있으니 구매 전 담당 컨설턴트에게 재고를 확인해 주세요.</div>
-    <div>호수는 작품 크기(cm)를 한국 캔버스 규격(30호 90.9cm, 40호 100cm 기준)에 맞춰 대략 표시한 것입니다. 「용지 기준」「액자 기준」은 작품 이미지보다 바깥 용지·액자 크기가 30호에 해당한다는 뜻입니다.</div>
+    <div>호수는 작품의 긴 변(cm)을 한국 캔버스 규격(30호 90.9cm, 40호 100cm, 50호 116.8cm)에 맞춰 대략 표시한 것입니다. 「길쭉형」은 긴 변은 해당 호수지만 폭이 좁은 작품입니다. 「용지 기준」「액자 기준」은 작품 이미지보다 바깥 용지·액자 크기가 30호에 해당한다는 뜻입니다.</div>
+    <div>앤디 워홀 「Golden Marilyn」은 작가 사후에 제작된 판화(사후판화, 2000점 한정)입니다.</div>
   </footer>
 </div>
 <div class="bar" id="bar" hidden>
@@ -146,27 +160,57 @@ footer{padding-top:28px;font-size:12.5px;color:var(--muted);display:flex;flex-di
 // [상품번호, 작품명, 가격, 크기(cm), 호수, 제작·소재, 에디션, 추천 공간]
 const ARTISTS=[
 {id:"kwon-soohyun",ko:"권수현",en:"Kwon Soohyun",bio:"모두의 꿈과 희망이 이루어지기를 바라는 마음으로 작업하며, 유쾌하게 움직이는 코끼리를 통해 긍정의 메시지를 전합니다. 하나하나 채워 넣은 다채로운 색이 특징입니다.",
-works:[["3224","인연","1,000,000원","Image 27.3×79.7cm / Frame 46×97cm","가로 97cm (액자 기준)","Silk screen · 판화지","Limited edition 45","객실 침대 헤드 위, 복도"]]},
+works:[["3224","인연","1,000,000원","Image 27.3×79.7cm / Frame 46×97cm","가로 97cm (액자 기준)","Silk screen · 판화지","Limited edition 45","객실 침대 옆 벽, 복도"]]},
 {id:"mr-misang",ko:"미스터 미상",en:"Mr Misang",bio:"신세계갤러리와 프린트베이커리가 지금 가장 활발히 활동하는 작가 10인을 골라 선보인 판화 에디션 중 한 점입니다. 작가 친필 사인과 고유 에디션 넘버가 들어갑니다.",
 works:[["17424","Yellow Franken Aje, 2022","1,000,000원","Image 78.9×59cm / Paper 88×70cm","약 30호 (용지 기준)","Silkscreen printing on Paper","Limited edition of 149","라운지, 바, 캐주얼 객실"]]},
+{id:"park-daawon",ko:"박다원",en:"Park Daawon",bio:"한국 단색화를 대표하는 작가 중 한 명으로, 수천 번의 붓질로 바탕을 만든 뒤 한 번에 획을 긋는 ‘Now Here’ 연작을 그립니다. 원화의 질감을 살린 판화를 고급 원목 프레임에 담았습니다.",
+works:[["7771","Now here in blue","1,300,000원","Image 88×70cm / Frame 97×79cm","약 30–40호 (액자 기준)","Silkscreen, UV printing · 판화지, 원목 액자","Limited edition 55","로비, 거실 창가 벽"]]},
+{id:"park-yungnam",ko:"박영남",en:"Park Yungnam",bio:"캔버스에 물감을 붓고 붓 대신 손으로 그려 나갑니다. 자연 풍경이 사각형, 수직선 같은 단순한 형태로 바뀌어 차분한 인상을 주는 추상화입니다.",
+works:[["2118","Moonlight Song 1","1,100,000원","Image 52×110cm","약 50호 길이 (가로 길쭉형)","Pigment printing · 아크릴 압착","Limited edition 99","침실, 소파 위 가로 벽"],
+["2119","Moonlight Song 2","1,100,000원","Image 53×110cm","약 50호 길이 (가로 길쭉형)","Pigment printing · 아크릴 압착","Limited edition 99","침실, 소파 위 가로 벽"]]},
+{id:"park-inkyung",ko:"박인경",en:"Park Inkyung",bio:"먹이 종이에 스며드는 발묵 기법으로 자연을 추상으로 풀어낸 작가입니다. 은은한 수묵의 번짐이 맑고 명상적인 분위기를 만듭니다.",
+works:[["2576","산","1,100,000원","Image 116×57.8cm","약 50호 길이 (세로 길쭉형)","Pigment printing · 아크릴 압착","Limited edition 99","복도, 계단 옆 세로 벽"],
+["2575","하늘과 땅","1,100,000원","Image 116×59.2cm","약 50호 길이 (세로 길쭉형)","Pigment printing · 아크릴 압착","Limited edition 99","복도, 계단 옆 세로 벽"],
+["2574","나무","1,100,000원","Image 116×58.9cm","약 50호 길이 (세로 길쭉형)","Pigment printing · 아크릴 압착","Limited edition 99","복도, 객실 입구"]]},
+{id:"ahn-byeongseok",ko:"안병석",en:"Ahn Byeongseok",bio:"바람에 흩날리는 갈대와 들녘을 그리는 ‘바람결’ 연작으로 알려져 있습니다. 바람의 소리와 시원함이 눈으로 느껴지는 화면입니다.",
+works:[["2535","바람결 2","1,200,000원","Image 80×102.8cm","약 40호 (가로형)","Pigment printing · 아크릴 압착","Limited edition 99","거실 소파 뒤, 로비"],
+["2823","바람결 3","1,200,000원","Image 80×102.8cm","약 40호 (가로형)","Pigment printing · 아크릴 압착","Limited edition 99","거실 소파 뒤, 로비"]]},
+{id:"andy-warhol",ko:"앤디 워홀",en:"Andy Warhol · 1928–1987",bio:"미국 팝아트를 대표하는 작가입니다. 유명인 이미지를 반복해 찍어 낸 ‘Marilyn Monroe’가 가장 대표적인 작업입니다. 이 에디션은 작가 사후에 제작된 판화(사후판화)이며, 액자 유형은 바꿀 수 없습니다.",
+works:[["5551","Golden Marilyn 11.35","1,200,000원","Image 91.5×91.5cm / Frame 95×95cm","약 30호 (정방형)","Screen print · Museum board, 원목 액자 · 사후판화","Limited edition 2000","라운지, 바"],
+["5552","Golden Marilyn 11.36","1,200,000원","Image 91.5×91.5cm / Frame 95×95cm","약 30호 (정방형)","Screen print · Museum board, 원목 액자 · 사후판화","Limited edition 2000","라운지, 바"],
+["5553","Golden Marilyn 11.37","1,200,000원","Image 91.5×91.5cm / Frame 95×95cm","약 30호 (정방형)","Screen print · Museum board, 원목 액자 · 사후판화","Limited edition 2000","라운지, 바"],
+["5554","Golden Marilyn 11.38","1,200,000원","Image 91.5×91.5cm / Frame 95×95cm","약 30호 (정방형)","Screen print · Museum board, 원목 액자 · 사후판화","Limited edition 2000","라운지, 바"],
+["5556","Golden Marilyn 11.40","1,200,000원","Image 91.5×91.5cm / Frame 95×95cm","약 30호 (정방형)","Screen print · Museum board, 원목 액자 · 사후판화","Limited edition 2000","라운지, 바"]]},
 {id:"yoo-youngkuk",ko:"유영국",en:"Yoo Youngkuk · 1916–2002",bio:"점·선·면·색 같은 기본 조형 요소로 산과 자연을 그린 한국 추상미술의 선구자입니다. 대표작을 실크 스카프로 옮기고 원목 액자에 담은 에디션으로, 같은 크기 3점을 나란히 걸면 한 벽을 채우기 좋습니다.",
 works:[["8818","Work 1971 (스카프 에디션)","430,000원","Image 90×90cm / Frame 95×95cm","약 30호 (정방형)","실크트윌 100% 스카프 · 미송 채색 원목 액자 (유리·아크릴 없음)","Limited edition 60","로비, 연회장 앞 복도 (3점 연작)"],
 ["8819","Mountain 1977 (스카프 에디션)","430,000원","Image 90×90cm / Frame 95×95cm","약 30호 (정방형)","실크트윌 100% 스카프 · 미송 채색 원목 액자 (유리·아크릴 없음)","Limited edition 60","로비, 연회장 앞 복도 (3점 연작)"],
 ["8820","Work 1969 (스카프 에디션)","430,000원","Image 90×90cm / Frame 95×95cm","약 30호 (정방형)","실크트윌 100% 스카프 · 미송 채색 원목 액자 (유리·아크릴 없음)","Limited edition 60","로비, 연회장 앞 복도 (3점 연작)"]]},
+{id:"yoo-euirang",ko:"유의랑",en:"Yoo Euirang",bio:"화분이나 의자처럼 익숙하고 소박한 사물과 자연을 밝은 원색으로 그립니다. 섬세한 필치와 맑은 색이 공간에 생기를 더합니다.",
+works:[["3505","Lonesome","1,200,000원","Image 68×100cm","약 40호 (가로형)","Silk screen · 판화지","Limited edition 150","오션뷰 객실 거실, 라운지"]]},
 {id:"eden-vaak",ko:"에덴박",en:"Eden Vaak",bio:"끝없이 흐르는 강을 바라보며 명상에 잠기는 듯한 모노톤 작업입니다. 어머니의 무한한 희생과 사랑을 담았습니다.",
 works:[["2187","Infinetely-EIn ssof 4","500,000원","Image 89.3×46.2cm","약 30호 (세로 길쭉형)","Pigment printing · 아크릴 압착","Limited edition 99","객실 입구, 엘리베이터 홀"]]},
 {id:"lee-youngrim",ko:"이영림",en:"Lee Young Rim",bio:"신세계갤러리와 프린트베이커리가 지금 가장 활발히 활동하는 작가 10인을 골라 선보인 판화 에디션 중 한 점입니다. 작가 친필 사인과 고유 에디션 넘버가 들어갑니다.",
 works:[["17410","Latent Structure, 2022","600,000원","Image 88×70cm","약 30호","Textured UV Printing on Paper","Limited edition of 149","객실, 라운지"]]},
-{id:"lee-eunjong",ko:"이은종",en:"Lee Eunjong",bio:"눈에 보이지 않는 빛으로 풍경을 찍어, 현실의 풍경을 비현실처럼 보이게 하는 사진 작업입니다. 흑백의 고요한 화면이 차분한 공간에 잘 어울립니다.",
-works:[["2443","THE PARK #14","850,000원","Image 72×100cm","약 40호 (가로형)","Pigment printing · 아크릴 압착","Limited edition 100","로비 소파 뒤, 비즈니스 라운지"]]},
+{id:"lee-eunjong",ko:"이은종",en:"Lee Eunjong",bio:"눈에 보이지 않는 빛으로 풍경을 찍어, 현실의 풍경을 비현실처럼 보이게 하는 사진 작업입니다. 고요한 화면이 차분한 공간에 잘 어울립니다.",
+works:[["2443","THE PARK #14","850,000원","Image 72×100cm","약 40호 (가로형)","Pigment printing · 아크릴 압착","Limited edition 100","로비 소파 뒤, 비즈니스 라운지"],
+["2445","THE TREE #20","1,200,000원","Image 80.3×80.3cm","약 25호 (정방형)","Pigment printing · 아크릴 압착","Limited edition 100","침실, 라운지"]]},
 {id:"jun-younggeun",ko:"전영근",en:"Jun Younggeun",bio:"정다운 색감과 평온한 풍경으로 여행의 설렘과 행복을 그립니다. 햇살 가득한 시골길로 여행을 떠나는 듯한 장면이 휴식 공간과 잘 맞습니다.",
 works:[["5311","코스모스","800,000원","Image 70.5×90.9cm","30호 (가로형)","Pigment printing · 아크릴 압착","Limited edition 50","객실, 조식 레스토랑"]]},
 {id:"jung-haena",ko:"정해나",en:"Jung Haena",bio:"신세계갤러리와 프린트베이커리가 지금 가장 활발히 활동하는 작가 10인을 골라 선보인 판화 에디션 중 한 점입니다. 작가 친필 사인과 고유 에디션 넘버가 들어갑니다.",
 works:[["17412","After the Dream, 2022","600,000원","Image 88×70cm","약 30호","Giclee Printing on Paper","Limited edition of 149","객실, 스위트 거실"]]},
 {id:"zipcy",ko:"집시",en:"Zipcy",bio:"신세계갤러리와 프린트베이커리가 지금 가장 활발히 활동하는 작가 10인을 골라 선보인 판화 에디션 중 한 점입니다. 작가 친필 사인과 고유 에디션 넘버가 들어갑니다.",
 works:[["17418","개화 開花 #01, 2022","600,000원","Image 75×58cm / Paper 88×70cm","약 30호 (용지 기준)","Textured UV Printing on Paper","Limited edition of 149","스위트, 바"]]},
+{id:"chung-shin",ko:"청신",en:"Chung Shin",bio:"잘 정돈된 하얀 바탕에 꽃과 정물을 목탄 선으로 부드럽게 그립니다. 노란 빛의 이 에디션은 평온한 오후처럼 밝고 경쾌한 에너지를 전합니다.",
+works:[["13258","Black Neon","1,300,000원","Image 66×108cm / Frame 72.8×115cm","약 40–50호 (세로형)","Silkscreen, UV printing · 화이트 원목 액자, 아크릴","Limited edition 50","객실 입구, 조식 레스토랑"]]},
 {id:"choi-hyeji",ko:"최혜지",en:"Choi Hyeji",bio:"일상의 평범한 장면에서 삶의 에너지를 포착하는 작가입니다. 이 작품은 발렌타인과 함께한 아티스트 에디션으로, 에든버러 프린지 페스티벌의 거리와 사람들을 콜라주로 재구성했습니다.",
 works:[["14193","Edinburgh Fringe Festival","890,000원","Image 82.7×60.5cm / Frame 89.3×67.1cm","약 30호 (액자 기준)","Pigment print & Silk Screen on SIHL 300g paper · 유리 액자","Limited edition 49","라운지, 바, 객실"]]}
+];
+// 보내 주신 현장 영상(오크 원목 벽·베이지 벽·바다 전망)을 보고 고른 자리별 추천
+const REC=[
+{place:"거실 소파 뒤 베이지 큰 벽",why:"벽등과 바닥 간접조명이 있는 넓은 베이지 벽이라 40호 가로 작품 한 점이 중심을 잡아 줍니다. 바다 전망과 이어지는 푸른 수평선, 또는 오크·베이지와 같은 색 계열의 들녘 그림을 추천합니다.",nos:["3505","2535","2823"]},
+{place:"창가·다이닝 쪽 벽",why:"통창 너머 바다와 하늘의 푸른색을 실내로 끌어오는 깊은 블루 계열입니다. 원목 프레임이라 오크 마감과도 잘 맞습니다.",nos:["7771","2443"]},
+{place:"복도·계단 옆 좁은 세로 벽",why:"폭이 좁고 높은 벽에는 세로로 긴 작품이 맞습니다. 은은한 수묵 톤이 흰 타일·베이지 벽과 부드럽게 어울립니다.",nos:["2576","2575","2187"]},
+{place:"침실",why:"침대 헤드보드가 원목 패널과 간접조명으로 이미 완성돼 있어, 침대 위보다 옆 베이지 벽이나 침대 맞은편에 차분한 작품을 거는 편이 좋습니다.",nos:["2445","2118","3224"]}
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=s=>parseInt(String(s).replace(/[^\d]/g,''))||0;
@@ -196,6 +240,8 @@ for(const a of ARTISTS){
       <dl class="facts"><dt>작품</dt><dd>${a.works.length}점</dd><dt>가격</dt><dd>${range}</dd></dl></div>
     <div class="grid">${cards}</div></section>`);
 }
+const BYNO={};document.querySelectorAll('.work').forEach(el=>{BYNO[el.querySelector('img').getAttribute('src').replace(/^works\/|\.jpg$/g,'')]=el.id;});
+document.getElementById('rec').insertAdjacentHTML('beforeend',REC.map(r=>`<div class="rec-item"><h3>${esc(r.place)}</h3><p>${esc(r.why)}</p><div class="rec-picks">${r.nos.map(no=>{const c=BYNO[no];const w=CAT[c];return `<a href="#${c}"><img src="works/${no}.jpg" alt="" loading="lazy"><span><b>${c}</b> ${esc(w.artist)} 「${esc(w.title)}」<br>${esc(w.ho)} · ${esc(w.price)}</span></a>`}).join('')}</div></div>`).join(''));
 const KEY='pb-hotel-picks';
 let picks=[]; try{picks=JSON.parse(localStorage.getItem(KEY)||'[]').filter(c=>CAT[c]);}catch(e){picks=[];}
 const $=id=>document.getElementById(id);
