@@ -59,9 +59,9 @@ h1{font-family:var(--f-display);font-size:clamp(30px,4.8vw,46px);line-height:1.1
 .steps{margin:2px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted)}
 .steps b{color:var(--ink);font-weight:500}
 .top-grid{display:grid;gap:26px}
-@media (min-width:900px){.top-grid{grid-template-columns:minmax(0,1fr) 420px;gap:44px;align-items:start}}
+@media (min-width:900px){.top-grid{grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:start}}
 .top-text{display:flex;flex-direction:column;gap:12px}
-.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start;margin-top:4px}
+.hero{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start;margin-top:4px}
 .hero figure{margin:0;aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 24px rgba(0,0,0,.05)}
 .hero img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
@@ -92,6 +92,7 @@ section.col:last-of-type{border-bottom:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:26px 22px;min-width:0}
 @media (max-width:520px){.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px 14px}}
 .work{display:flex;flex-direction:column;gap:7px;min-width:0}
+#posters .work .frame{aspect-ratio:1/1}
 .work .frame{aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px;position:relative;overflow:hidden}
 .work img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;display:block}
 .code{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:var(--accent);font-weight:500}
@@ -146,7 +147,6 @@ footer{padding-top:28px;font-size:12.5px;color:var(--muted);display:flex;flex-di
     <div class="hero" aria-hidden="true">
       <figure><img src="./images/21813.jpg" alt="" loading="eager" decoding="async" width="496" height="740"></figure>
       <figure><img src="./images/2412.jpg" alt="" loading="eager" decoding="async" width="950" height="947"></figure>
-      <figure><img src="./images/4802.jpg" alt="" loading="eager" decoding="async" width="681" height="950"></figure>
     </div>
    </div>
   </header>
