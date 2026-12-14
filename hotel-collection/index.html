@@ -1010,8 +1010,8 @@ function applyFilter(){
 }
 document.querySelectorAll('.filters[data-f] button').forEach(b=>{
   b.addEventListener('click',()=>{
-    const f=b.dataset.f, v=b.dataset.v;
-    if(f==='dir') dir=v; else kind=v;
+    const grp=b.closest('.filters'), f=grp?grp.dataset.f:'', v=b.dataset.v;
+    if(f==='dir') dir=v; else if(f==='kind') kind=v;
     document.querySelectorAll(`.filters[data-f="${f}"] button`).forEach(x=>x.setAttribute('aria-pressed',x===b));
     applyFilter();
   });
